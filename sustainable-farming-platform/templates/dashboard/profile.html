@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<section class="section">
+    <h2>👤 {{ user.name }}'s Profile</h2>
+    <p style="color:var(--ink-soft);">{{ user.email }} · Joined {{ user.joined_date.strftime('%d %b %Y') }}</p>
+
+    <div class="grid grid-3" style="margin-top:1.2rem;">
+        <div class="stat-pill"><span class="icon">⭐</span><div><div class="num">{{ user.points }}</div><div class="label">Points</div></div></div>
+        <div class="stat-pill"><span class="icon">📈</span><div><div class="num">{{ user.level }}</div><div class="label">Level</div></div></div>
+        <div class="stat-pill"><span class="icon">🔥</span><div><div class="num">{{ user.streak_count }}</div><div class="label">Streak</div></div></div>
+    </div>
+
+    <h3 style="margin-top:2rem;">Badges Earned</h3>
+    <div class="grid grid-3">
+        {% for ub in earned_badges %}
+        <div class="card badge-tile">
+            <div class="badge-icon">{{ ub.badge.icon }}</div>
+            <div class="badge-name">{{ ub.badge.name }}</div>
+            <div style="font-size:0.78rem; color:var(--ink-soft);">{{ ub.badge.description }}</div>
+        </div>
+        {% else %}
+        <p style="color:var(--ink-soft);">No badges yet — complete tasks to start earning them!</p>
+        {% endfor %}
+    </div>
+
+    <h3 style="margin-top:2rem;">Redemption History</h3>
+    <div class="card">
+        {% if redemption_history %}
+        <table>
+            <tr><th>Reward</th><th>Points Spent</th><th>Date</th></tr>
+            {% for r in redemption_history %}
+            <tr>
+                <td>{{ r.reward.icon }} {{ r.reward.name }}</td>
+                <td>{{ r.points_spent }}</td>
+                <td>{{ r.redeemed_date.strftime('%d %b %Y') }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+        <p style="color:var(--ink-soft);">No rewards redeemed yet.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="form-page">
+    <div class="form-card">
+        <h2>Join GrowField</h2>
+        <p style="color:var(--ink-soft); font-size:0.9rem;">Create your account and start earning points today.</p>
+        <form method="POST" action="{{ url_for('auth.register') }}">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" minlength="6" required>
+
+            <label for="confirm_password">Confirm Password</label>
+            <input type="password" id="confirm_password" name="confirm_password" minlength="6" required>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1.5rem;">Create Account</button>
+        </form>
+        <p style="margin-top:1.2rem; font-size:0.88rem;">
+            Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

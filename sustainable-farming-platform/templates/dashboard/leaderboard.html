@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard{% endblock %}
+{% block content %}
+<section class="section">
+    <h2>🏆 Leaderboard</h2>
+    <p style="color:var(--ink-soft);">Top sustainable farmers, ranked by total points.</p>
+
+    <div class="card" style="margin-top:1.5rem; padding:0.5rem 1.5rem;">
+        {% for user in top_users %}
+        <div class="leaderboard-row {% if user.id == current_user_id %}me{% endif %}">
+            <div class="rank {% if loop.index == 1 %}top1{% endif %}">
+                {% if loop.index == 1 %}🥇{% elif loop.index == 2 %}🥈{% elif loop.index == 3 %}🥉{% else %}{{ loop.index }}{% endif %}
+            </div>
+            <div class="name">{{ user.name }} {% if user.id == current_user_id %}(You){% endif %}</div>
+            <div style="font-size:0.8rem; color:var(--ink-soft);">Lv {{ user.level }}</div>
+            <div class="pts">{{ user.points }} pts</div>
+        </div>
+        {% else %}
+        <p style="color:var(--ink-soft); padding:1rem 0;">No farmers on the leaderboard yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Manage Tasks{% endblock %}
+{% block content %}
+<section class="section">
+    <h2>Manage Tasks</h2>
+
+    <div class="card" style="margin-bottom:1.5rem;">
+        <h3>Add New Task</h3>
+        <form method="POST" action="{{ url_for('admin.add_task') }}">
+            <div class="grid grid-2">
+                <div><label for="title">Title</label><input type="text" id="title" name="title" required></div>
+                <div><label for="category">Category</label><input type="text" id="category" name="category" placeholder="e.g. Water Management" required></div>
+                <div><label for="points_value">Points Value</label><input type="number" id="points_value" name="points_value" min="1" required></div>
+                <div><label for="icon">Icon (emoji)</label><input type="text" id="icon" name="icon" placeholder="🌱" maxlength="4"></div>
+            </div>
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="2" required></textarea>
+            <button type="submit" class="btn btn-primary" style="margin-top:1rem;">Add Task</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <table>
+            <tr><th>Task</th><th>Category</th><th>Points</th><th>Status</th><th></th></tr>
+            {% for t in tasks %}
+            <tr>
+                <td>{{ t.icon }} {{ t.title }}</td>
+                <td>{{ t.category }}</td>
+                <td>{{ t.points_value }}</td>
+                <td>{{ 'Active' if t.is_active else 'Inactive' }}</td>
+                <td>
+                    <form method="POST" action="{{ url_for('admin.toggle_task', task_id=t.id) }}">
+                        <button type="submit" class="btn btn-small btn-outline">{{ 'Deactivate' if t.is_active else 'Activate' }}</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</section>
+{% endblock %}

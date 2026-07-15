@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Tasks{% endblock %}
+{% block content %}
+<section class="section">
+    <h2>Sustainable Farming Tasks</h2>
+    <p style="color:var(--ink-soft);">Mark a task complete once you've done it on your farm to earn points.</p>
+
+    <div class="grid grid-2" style="margin-top:1.5rem;">
+        {% for task in tasks %}
+        <div class="card task-card {% if task.id in completed_task_ids %}completed{% endif %}">
+            <div>
+                <div class="icon-badge">{{ task.icon }}</div>
+                <span class="category-tag">{{ task.category }}</span>
+                <h3 style="margin-top:0.3rem;">{{ task.title }}</h3>
+                <p style="font-size:0.9rem; color:var(--ink-soft);">{{ task.description }}</p>
+                <span class="points-tag">+{{ task.points_value }} pts</span>
+            </div>
+            <div>
+                {% if task.id in completed_task_ids %}
+                    <button class="btn btn-small" disabled>✔ Done</button>
+                {% else %}
+                    <form method="POST" action="{{ url_for('task.complete_task', task_id=task.id) }}">
+                        <button type="submit" class="btn btn-primary btn-small">Mark Done</button>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

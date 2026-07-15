@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+
+<section class="hero">
+    <div class="container">
+        <div class="eyebrow">Season 01 · Now enrolling farmers</div>
+        <h1>Every sustainable choice on your farm, counted, ranked, and rewarded.</h1>
+        <p class="lead">
+            GrowField turns eco-friendly farming — tree planting, crop rotation, composting,
+            drip irrigation — into a game you actually want to keep playing. Earn points,
+            grow your level, and climb the leaderboard while doing right by your land.
+        </p>
+        <div class="actions">
+            <a href="{{ url_for('auth.register') }}" class="btn btn-gold">Start Farming Smarter</a>
+            <a href="{{ url_for('auth.login') }}" class="btn btn-outline" style="border-color:#F7F3E9; color:#F7F3E9;">Log In</a>
+        </div>
+
+        <div class="stat-row">
+            <div>
+                <div class="stat-num">8+</div>
+                <div class="stat-label">Sustainable practices tracked</div>
+            </div>
+            <div>
+                <div class="stat-num">🔥</div>
+                <div class="stat-label">Daily streaks & levels</div>
+            </div>
+            <div>
+                <div class="stat-num">🏅</div>
+                <div class="stat-label">Badges & real rewards</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2>How it grows</h2>
+        <div class="grid grid-3" style="margin-top:1.5rem;">
+            <div class="card">
+                <div class="icon-badge">🌾</div>
+                <h3>Complete tasks</h3>
+                <p>Check off real sustainable practices — from composting to organic pest control.</p>
+            </div>
+            <div class="card">
+                <div class="icon-badge">🌳</div>
+                <h3>Grow your rings</h3>
+                <p>Points build your level like rings on a tree trunk — visible proof of consistent effort.</p>
+            </div>
+            <div class="card">
+                <div class="icon-badge">🏆</div>
+                <h3>Earn real rewards</h3>
+                <p>Redeem points for seed discounts, equipment vouchers, and certifications.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

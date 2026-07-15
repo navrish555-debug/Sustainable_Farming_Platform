@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Rewards{% endblock %}
+{% block content %}
+<section class="section">
+    <h2>🎁 Rewards</h2>
+    <p style="color:var(--ink-soft);">You have <strong>{{ user.points }}</strong> points to spend.</p>
+
+    <div class="grid grid-3" style="margin-top:1.5rem;">
+        {% for reward in rewards %}
+        <div class="card">
+            <div class="icon-badge">{{ reward.icon }}</div>
+            <h3>{{ reward.name }}</h3>
+            <p style="font-size:0.9rem; color:var(--ink-soft);">{{ reward.description }}</p>
+            <p class="points-tag">{{ reward.points_required }} pts</p>
+            {% if reward.stock == 0 %}
+                <button class="btn btn-small" disabled>Out of Stock</button>
+            {% elif user.points < reward.points_required %}
+                <button class="btn btn-small" disabled>Need {{ reward.points_required - user.points }} more pts</button>
+            {% else %}
+                <form method="POST" action="{{ url_for('reward.redeem_reward', reward_id=reward.id) }}">
+                    <button type="submit" class="btn btn-gold btn-small">Redeem</button>
+                </form>
+            {% endif %}
+        </div>
+        {% else %}
+        <p style="color:var(--ink-soft);">No rewards available right now.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

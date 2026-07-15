@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+<section class="section">
+    <h2>Welcome back, {{ user.name }} 🌱</h2>
+
+    <div class="grid grid-2" style="margin-top:1.5rem;">
+
+        <!-- Tree-ring level progress: signature visual element -->
+        <div class="card" style="display:flex; align-items:center; gap:1.5rem;">
+            {% set progress = user.level_progress_percent(points_per_level) %}
+            {% set circumference = 2 * 3.14159 * 60 %}
+            {% set offset = circumference - (progress / 100) * circumference %}
+            <div class="tree-ring">
+                <svg width="140" height="140">
+                    <circle cx="70" cy="70" r="60" stroke="#E4DDC9" stroke-width="10" fill="none"></circle>
+                    <circle cx="70" cy="70" r="60" stroke="#4A7C59" stroke-width="10" fill="none"
+                            stroke-dasharray="{{ circumference }}"
+                            stroke-dashoffset="{{ offset }}"
+                            stroke-linecap="round"></circle>
+                </svg>
+                <div class="ring-center">
+                    <div class="ring-level">Lv {{ user.level }}</div>
+                    <div class="ring-caption">{{ progress }}% grown</div>
+                </div>
+            </div>
+            <div>
+                <div class="stat-pill" style="margin-bottom:0.6rem;">
+                    <span class="icon">⭐</span>
+                    <div><div class="num">{{ user.points }}</div><div class="label">Total Points</div></div>
+                </div>
+                <div class="stat-pill">
+                    <span class="icon">🔥</span>
+                    <div><div class="num">{{ user.streak_count }}</div><div class="label">Day Streak</div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Quick Stats</h3>
+            <div class="grid grid-2" style="margin-top:0.8rem;">
+                <div class="stat-pill"><span class="icon">✅</span><div><div class="num">{{ total_tasks_done }}</div><div class="label">Tasks Completed</div></div></div>
+                <div class="stat-pill"><span class="icon">🎯</span><div><div class="num">{{ user.points_to_next_level(points_per_level) }}</div><div class="label">Points to Next Level</div></div></div>
+            </div>
+            <a href="{{ url_for('task.task_list') }}" class="btn btn-primary" style="margin-top:1.2rem; width:100%; text-align:center;">Complete a Task</a>
+        </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:1.5rem;">
+        <div class="card">
+            <h3>Recent Activity</h3>
+            {% if recent_submissions %}
+                <table>
+                    <tr><th>Task</th><th>Points</th><th>Date</th></tr>
+                    {% for s in recent_submissions %}
+                    <tr>
+                        <td>{{ s.task.icon }} {{ s.task.title }}</td>
+                        <td>+{{ s.points_awarded }}</td>
+                        <td>{{ s.submitted_date.strftime('%d %b, %H:%M') }}</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+            {% else %}
+                <p style="color:var(--ink-soft);">No activity yet — go complete your first task!</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h3>Notifications</h3>
+            {% if recent_notifications %}
+                {% for n in recent_notifications %}
+                <p style="font-size:0.9rem; padding:0.5rem 0; border-bottom:1px solid rgba(20,38,31,0.06);">
+                    {{ n.icon }} {{ n.message }}
+                </p>
+                {% endfor %}
+            {% else %}
+                <p style="color:var(--ink-soft);">You're all caught up.</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

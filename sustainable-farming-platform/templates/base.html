@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Grow{% endblock %} · Sustainable Farming Platform</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container">
+            <a href="{{ url_for('home') }}" class="brand">Grow<span>Field</span></a>
+            <nav>
+                {% if session.get('user_id') %}
+                    {% if session.get('role') == 'admin' %}
+                        <a href="{{ url_for('admin.admin_dashboard') }}">Admin</a>
+                        <a href="{{ url_for('admin.manage_users') }}">Users</a>
+                        <a href="{{ url_for('admin.manage_tasks') }}">Tasks</a>
+                        <a href="{{ url_for('admin.manage_rewards') }}">Rewards</a>
+                    {% else %}
+                        <a href="{{ url_for('dashboard.dashboard_home') }}">Dashboard</a>
+                        <a href="{{ url_for('task.task_list') }}">Tasks</a>
+                        <a href="{{ url_for('leaderboard.leaderboard_home') }}">Leaderboard</a>
+                        <a href="{{ url_for('reward.reward_list') }}">Rewards</a>
+                        <a href="{{ url_for('reward.profile') }}">Profile</a>
+                    {% endif %}
+                    <a href="{{ url_for('auth.logout') }}">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('auth.login') }}">Login</a>
+                    <a href="{{ url_for('auth.register') }}">Register</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">GrowField — a student capstone project promoting sustainable farming through gamification.</div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

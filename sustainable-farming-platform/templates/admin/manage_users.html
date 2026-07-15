@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Manage Users{% endblock %}
+{% block content %}
+<section class="section">
+    <h2>Manage Users</h2>
+    <div class="card">
+        <table>
+            <tr><th>Name</th><th>Email</th><th>Role</th><th>Points</th><th>Level</th><th>Joined</th><th></th></tr>
+            {% for u in users %}
+            <tr>
+                <td>{{ u.name }}</td>
+                <td>{{ u.email }}</td>
+                <td>{{ u.role }}</td>
+                <td>{{ u.points }}</td>
+                <td>{{ u.level }}</td>
+                <td>{{ u.joined_date.strftime('%d %b %Y') }}</td>
+                <td>
+                    {% if u.role != 'admin' %}
+                    <form method="POST" action="{{ url_for('admin.delete_user', user_id=u.id) }}"
+                          data-confirm="Remove {{ u.name }}? This cannot be undone.">
+                        <button type="submit" class="btn btn-danger btn-small">Remove</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</section>
+{% endblock %}

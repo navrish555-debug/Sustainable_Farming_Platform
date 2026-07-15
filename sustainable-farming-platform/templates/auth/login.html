@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Log In{% endblock %}
+{% block content %}
+<div class="form-page">
+    <div class="form-card">
+        <h2>Welcome back</h2>
+        <p style="color:var(--ink-soft); font-size:0.9rem;">Log in to keep your streak going.</p>
+        <form method="POST" action="{{ url_for('auth.login') }}">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1.5rem;">Log In</button>
+        </form>
+        <p style="margin-top:1.2rem; font-size:0.88rem;">
+            No account yet? <a href="{{ url_for('auth.register') }}">Register here</a>
+        </p>
+        <p style="margin-top:0.6rem; font-size:0.78rem; color:var(--ink-soft);">
+            Demo admin: admin@farmplatform.com / admin123<br>
+            Demo farmer: farmer@example.com / farmer123
+        </p>
+    </div>
+</div>
+{% endblock %}
